@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="スコアブック">
-<title>少年野球スコアブック(試作版 v0.14.0)</title>
-<meta name="app-version" content="0.14.0">
+<title>少年野球スコアブック(試作版 v0.15.0)</title>
+<meta name="app-version" content="0.15.0">
 <!-- 書体 LINE Seed JP(No.77)。漢字は分けて置き、画面で使う部分だけ読み込む。読み込めないときは端末の書体 -->
 <link rel="preload" href="fonts/lsjp-400-base.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lsjp-700-base.woff2" as="font" type="font/woff2" crossorigin>
@@ -159,20 +159,20 @@ button.endb{border-color:var(--out);color:var(--out);background:#fff;font-weight
 .rec.m5 .top1 .tb{display:flex;align-items:center;gap:3px;flex-shrink:0}
 .rec.m5 .top1 .tb button.mini{font-size:11.5px;padding:4px 6px;min-height:30px}
 .timer.late{background:var(--out);color:#fff;border-radius:6px;padding:1px 5px;font-weight:700}
-.rec.m5 table.sb{margin:3px 0}
-.cntrow{display:flex;align-items:center;justify-content:center;gap:8px;margin:7px 2px 5px;min-height:20px} /* B/S/O は中央に、上下に余白(No.85) */
+.rec.m5 table.sb{margin:1px 0}
+.cntrow{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 2px 2px;min-height:20px} /* B/S/O は中央に、上下に余白(No.85。No.95 で少し詰めた) */
 .cnt{display:flex;gap:24px;align-items:center}
 .cnt span{display:flex;align-items:center;gap:4px}.cnt b{width:14px;font-weight:700}
 .cnt i{width:18px;height:18px;border-radius:50%;background:#e3e8e4;display:inline-block}
 .cnt i.b{background:var(--ball)}.cnt i.s{background:var(--str)}.cnt i.o{background:var(--out)}
 .undo1{min-height:40px;padding:4px 10px;font-size:14px;font-weight:700;white-space:nowrap}
-.field2{display:flex;gap:6px;align-items:stretch;background:var(--card);border-radius:12px;padding:4px 6px}
-.field2 .diaw{width:58%;flex-shrink:0;display:flex;align-items:center}.field2 .diaw .dia{width:100%;max-width:none}
-.subg{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:center}
-.subg button{min-height:54px;padding:4px 2px;font-size:13px;font-weight:700;line-height:1.2}
+.field2{display:flex;gap:8px;align-items:stretch;background:var(--card);border-radius:12px;padding:3px 6px} /* No.95:ボタンが大きくなった分、内野の図を小さく */
+.field2 .diaw{width:37%;flex-shrink:0;display:flex;align-items:center}.field2 .diaw .dia{width:100%;max-width:none}
+.subg{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:center}
+.subg button{min-height:46px;padding:4px 2px;font-size:13px;font-weight:700;line-height:1.2}
 .subg button.sm{font-size:12px;white-space:nowrap;letter-spacing:-.06em}
 @media (max-width:400px){.subg button.sm{font-size:11px}}
-.pit2{background:var(--card);border-radius:12px;padding:7px 10px;margin:6px 0 5px;border-left:6px solid var(--pri)}
+.pit2{background:var(--card);border-radius:12px;padding:5px 10px;margin:4px 0 4px;border-left:6px solid var(--pri)}
 .pit2 .r1{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:28px}
 .pit2 .pn{font-size:16px;font-weight:700}.pit2 .pn small{font-weight:400;color:var(--sub);font-size:12px}
 .pit2 .pc{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.pit2 .pc small{font-size:12px;font-weight:400;color:var(--sub)}
@@ -180,7 +180,7 @@ button.endb{border-color:var(--out);color:var(--out);background:#fff;font-weight
 .pit2.warn{border-left-color:var(--str);background:#fff8dc}.pit2.warn .pc{color:#8a6a00}
 .pit2.over{border-left-color:var(--out);background:#ffe6e3}.pit2.over .pc{color:var(--out)}
 .tap{cursor:pointer}.tap u{text-decoration-thickness:1.5px;text-underline-offset:2px}.sw{font-style:normal;color:var(--pri);font-size:13px}
-.bat2{display:flex;gap:6px;background:var(--card);border-radius:12px;padding:8px 10px;margin:0;min-height:66px}
+.bat2{display:flex;gap:6px;background:var(--card);border-radius:12px;padding:6px 10px;margin:0;min-height:60px}
 .bat2 .bl{flex:1;min-width:0}.bat2 .br{width:38%;flex-shrink:0;border-left:1px solid var(--line);padding-left:6px}
 .bat2 .bn{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bat2 .ord{color:var(--sub);font-size:13px;font-weight:400}.bat2 .pos{color:var(--sub);font-size:12px;font-weight:400}
 .pseqw{display:flex;align-items:center;gap:4px;min-height:26px;margin-top:2px}
@@ -188,14 +188,14 @@ button.endb{border-color:var(--out);color:var(--out);background:#fff;font-weight
 .pseqw .more{font-size:11px;color:var(--sub);white-space:nowrap}
 .bat2 .lbl{font-size:11px;color:var(--sub)}.bat2 .tdy{display:flex;flex-wrap:wrap;gap:2px}.bat2 .tdy .chip{min-width:0;padding:3px 5px;margin:0;font-size:12px}
 /* 結果・投球のボタン(No.79):4列×6段。結果の4段の下に列の見出しと境界線、その下に投球の2段 */
-.rgrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:7px 6px;margin:2px 0 8px}
+.rgrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px;margin:0 0 8px}
 .rgrid2.dis{opacity:.35;pointer-events:none}
-.rgrid2 .rb,.rgrid2 .pb{min-height:46px;padding:4px 2px;font-size:15px;font-weight:700;line-height:1.1;border-width:1.5px;letter-spacing:-.3px;white-space:nowrap}
+.rgrid2 .rb,.rgrid2 .pb{min-height:58px;padding:4px 2px;font-size:15px;font-weight:700;line-height:1.1;border-width:1.5px;letter-spacing:-.3px;white-space:nowrap}
 .rgrid2 .pb{border-width:2px}
 .rgrid2 small{display:block;font-size:9.5px;font-weight:400;margin-top:1px;opacity:.85;letter-spacing:0}
 .rgrid2 .rb:disabled,.rgrid2 .pb:disabled{opacity:.25}
 .rgrid2 .bfb{font-size:12.5px;letter-spacing:-.6px}
-.rgrid2 .rh2{text-align:center;font-size:10.5px;font-weight:400;color:var(--sub);line-height:1;margin:-4px 0 0;padding-bottom:4px;border-bottom:1px solid #c9d3cc}
+.rgrid2 .rh2{text-align:center;font-size:10.5px;font-weight:400;color:var(--sub);line-height:1;margin:-1px 0 -4px;padding-top:5px;border-top:1px solid #c9d3cc} /* 投球と結果の境界線の下に列の見出し(No.95) */
 .c-sac{background:#e8f0fb;border-color:#5a86c8;color:#2a5597}
 .c-und{background:#eef0ef;border-color:#9aa4a0;color:#4a5550;font-size:13.5px!important}
 .ovl{position:fixed;left:8px;right:8px;top:calc(6px + env(safe-area-inset-top));z-index:20;display:flex;flex-direction:column;gap:6px;max-width:520px;margin:0 auto}
@@ -440,6 +440,7 @@ button.plink{border:0;background:none;padding:0;font:inherit;color:var(--pri);te
 .pcbar .l{background:#ffd76a;color:#183d2a}.pcbar .c{background:#b9d4c3;color:#183d2a}.pcbar .r{background:#6f9a80;color:#fff}
 .pcach{display:grid;grid-template-columns:44px 1fr;row-gap:6px;font-size:14px}.pcach .d{color:#d2e4d8;font-variant-numeric:tabular-nums}
 .pcbtn button{min-height:52px;font-size:16px}
+.rcard{border-left:4px solid #c8443a;padding-left:8px;margin:2px 0 8px;background:#fff7f6;border-radius:6px}
 .pseq2 .psl{font-size:10px;line-height:10px;font-weight:700;color:var(--ink)}.pseq2 .psl.tk{font-size:9px;margin-left:-1px}
 svg.ps{display:inline-block;vertical-align:middle;flex:none}
 .pk{display:inline-block;font-style:normal;font-size:9px;font-weight:700;width:14px;height:14px;line-height:14px;border-radius:3px;margin:0 1px;background:#fff;color:#333;text-align:center}
@@ -496,7 +497,7 @@ button.chip .mks{display:block;line-height:1;margin-top:2px}
 <script>
 // ===== アプリの版(セマンティック バージョニング:0.y.z は試作の段階。機能を足した・変えたら y、直しだけなら z を上げる) =====
 // 画面(一覧の下)・書き出したファイル(appVersion)・ブラウザのコンソールに同じ値を出す。変更内容は CHANGELOG.md
-const APP_VERSION = '0.14.0';
+const APP_VERSION = '0.15.0';
 // ===== 記録エンジン:出来事の記録(events)から試合の状況と成績を計算する =====
 const POS = { '1': '投', '2': '捕', '3': '一', '4': '二', '5': '三', '6': '遊', '7': '左', '8': '中', '9': '右' };
 const POS_FULL = { '1': '投手', '2': '捕手', '3': '一塁', '4': '二塁', '5': '三塁', '6': '遊撃', '7': '左翼', '8': '中堅', '9': '右翼' };
@@ -787,7 +788,9 @@ function applyMoves(s, moves, batterRef, pitcher, opt) {
     if (meta) {
       const lab = opt.outLabels ? (opt.outLabels[mv.from] || '') : '';
       const by = opt.causeFrom && opt.causeFrom[mv.from] != null ? opt.causeFrom[mv.from] : (opt.cause || '');
-      if (mv.to === 'out') meta.out = { from: mv.from === 'B' && opt.bxo ? opt.bxo - 1 : fromN, no: s.outs + outs + 1, by: opt.cause || '', label: lab, rs: opt.reason || '' };
+      // 走者が先の塁でアウト(No.93):手前の塁までは打球で進んだとして打順 (n) を書き、アウトになった塁の欄に野手
+      if (mv.to === 'out' && mv.ob && mv.from !== 'B' && mv.ob > fromN + 1) meta.path.push({ from: fromN, to: mv.ob - 1, by, rbi: false, play: opt.play == null ? null : opt.play });
+      if (mv.to === 'out') meta.out = { from: mv.from === 'B' && opt.bxo ? opt.bxo - 1 : mv.ob && mv.from !== 'B' ? mv.ob - 1 : fromN, no: s.outs + outs + 1, by: opt.cause || '', label: lab, rs: opt.reason || '' };
       else if (mv.to > fromN) meta.path.push({ from: fromN, to: mv.to, by: mv.from === 'B' ? '' : by, rbi: rbiMv, play: opt.play == null ? null : opt.play });
     }
     if (mv.to === 'out') outs++;
@@ -863,6 +866,7 @@ function endPA(s, game, result, moves, fielders, ev) {
     if (result === 'DP') outLabels[mv.from] = seq.slice(0, -1).join('-');
     else if (result === 'FC' || result === 'GO') outLabels[mv.from] = seq.join('-');
     else if (ev.rf && ev.rf.length) outLabels[mv.from] = ev.rf.join('-');
+    if (ev.rfs && ev.rfs[mv.from] && ev.rfs[mv.from].length) outLabels[mv.from] = ev.rfs[mv.from].join('-'); // 走者ごとの野手(No.93)
   }
   // 打球のあとの走者の失策(No.55):走者ごとに、打球で進んだ塁(at)・ボールの経路・失策。塁の欄は最後に着いた塁にだけ 1-3E-2(4) のように書く
   const ebTo = {}, causeFrom = {};
@@ -915,9 +919,15 @@ function endPA(s, game, result, moves, fielders, ev) {
   else if (result === 'INT') creditOuts(s, fs, ['2'], 1);
   else if (['GO', 'FO', 'LO', 'IFF', 'SH', 'SF', 'FC', 'DP'].includes(result) || (ev.drop && !ev.drop.safe)) {
     // 打球にかかわった野手でアウトを取った。走者アウトの野手が別に入力されていれば、その1つはそちらに付ける
-    const rfOuts = ev.rf && ev.rf.length ? 1 : 0;
+    const rfsL = Object.values(ev.rfs || {}).filter(a => a.length);
+    const rfOuts = (ev.rf && ev.rf.length ? 1 : 0) + rfsL.length;
     creditOuts(s, fs, fielders, res.outs - rfOuts, result === 'DP');
-    if (rfOuts) creditOuts(s, fs, ev.rf, 1);
+    if (ev.rf && ev.rf.length) creditOuts(s, fs, ev.rf, 1);
+    rfsL.forEach(a => creditOuts(s, fs, a, 1));
+  } else if (ev.rfs && res.outs > 0) { // 安打・失策の後の走塁アウト:走者ごとの野手に1つずつ(No.93)
+    const rfsL = Object.values(ev.rfs).filter(a => a.length);
+    rfsL.forEach(a => creditOuts(s, fs, a, 1));
+    if (ev.rf && ev.rf.length && res.outs > rfsL.length) creditOuts(s, fs, ev.rf, res.outs - rfsL.length);
   } else if (ev.rf && ev.rf.length && res.outs > 0) {
     creditOuts(s, fs, ev.rf, res.outs); // 安打・失策の後の走塁アウトなど
   }
@@ -1033,7 +1043,13 @@ function resultText(result, fielders, ev) {
     t += '、' + k + '塁走者は' + x.errs.map(e => FIELDER_NAME[e.f] + 'の' + (e.kind === 'throw' ? '悪送球' : '捕球エラー')).join('・') + 'で' + (to === 4 ? '生還' : to + '塁へ') + '(' + (x.errs.length > 1 ? errLabMulti(x.path, x.errs) : errLab(x.path, x.errs[0].f, x.errs[0].kind)) + ')';
   });
   if (ev.okr && ev.okr.length) t += '(' + ev.okr.map(k => k + '塁走者').join('・') + 'は失策がなくても生還。打点・自責点)';
-  if (ev.rf && ev.rf.length) t += '[走者アウト ' + ev.rf.join('-') + ']';
+  if (ev.rfs) { // 走者ごとのアウト(No.93):「二塁走者は本塁でアウト(8-2)」
+    (ev.moves || []).filter(x => x.from !== 'B' && x.to === 'out' && ev.rfs[x.from]).sort((a, b) => b.from - a.from).forEach(x => {
+      const ob = x.ob || x.from + 1;
+      t += '、' + ['', '一', '二', '三'][x.from] + '塁走者は' + ['', '一', '二', '三', '本'][ob] + '塁でアウト(' + ev.rfs[x.from].join('-') + ')';
+    });
+    if (ev.rf && ev.rf.length && !ev.bxo) t += '[打者走者アウト ' + ev.rf.join('-') + ']';
+  } else if (ev.rf && ev.rf.length) t += '[走者アウト ' + ev.rf.join('-') + ']';
   return t;
 }
 
@@ -2237,7 +2253,8 @@ function infieldSvg(labels, tap, cls, vb) {
   });
   return h + '</svg>';
 }
-function diamond() { return infieldSvg(S.bases.map(r => r ? r.label : null), !S.over, 'dia', [22, 64, 196, 134]); }
+// 内野の図は、ダイヤモンドのまわりだけを切り取る(No.95:ボタンが大きくなった分、図を小さくしたので、走者の札が小さくなりすぎないように)
+function diamond() { return infieldSvg(S.bases.map(r => r ? r.label : null), !S.over, 'dia', [30, 72, 180, 122]); }
 // 文字列の幅(文字の大きさ1あたり):半角は約0.6、全角は1
 function textW(t) { let w = 0; for (const c of String(t)) w += /[\x20-\x7e]/.test(c) ? 0.6 : 1; return w; }
 function dots(n, max, cls) { let h = ''; for (let i = 0; i < max; i++) h += `<i class="${i < n ? cls : ''}"></i>`; return h; }
@@ -2319,17 +2336,18 @@ function pitchSeqSvg(seq) {
 function todayPAs(side, slot, label) {
   return S.log.filter(l => l.type === 'pa' && l.half === side && l.slot === slot && l.batter === label);
 }
-// 結果・投球のボタン(No.79):上の4段は結果(列ごとに 走塁・アウト・安打・その他。下の段ほどよく押す)、見出しの下に投球の2段
-const REC_ROWS = [
-  [['FC', '野選', 'c-oth', 'res0'], ['DP', '併殺', 'c-out', 'res0'], ['HR', '本塁打', 'c-hit', 'res0'], ['UNDO', '↶ 1つ戻す', 'c-und', 'undo']],
-  [['WP', '暴投', 'c-run', 'rbtn'], ['FO', 'フライ', 'c-out', 'res0'], ['H3', '三塁打', 'c-hit', 'res0'], ['OBS', '妨害', 'c-oth', 'res0']],
-  [['PB', '捕逸', 'c-run', 'rbtn'], ['LO', 'ライナー', 'c-out', 'res0'], ['H2', '二塁打', 'c-hit', 'res0'], ['E', '失策', 'c-oth', 'res0', 'エラー']],
-  [['SB', '盗塁', 'c-run', 'rbtn'], ['GO', 'ゴロ', 'c-out', 'res0'], ['H1', '単打', 'c-hit', 'res0'], ['SAC', '犠打・犠飛', 'c-sac', 'res0']],
-];
-const REC_HEAD = ['走塁', 'アウト', '安打', 'その他'];
+// 結果・投球のボタン(No.95。「ボタン配置ラボ」で決めた並び):上の2段は投球(B/S/O のすぐ下。2段目の右端に「1つ戻す」)、
+// 列の見出しと境界線、その下の4段は結果(列ごとに 安打・アウト・走塁・その他。上ほどよく押すもの)
 const PITCH_ROWS = [
-  [['PK', '牽制・ボーク', 'c-run', 'rbtn'], ['C', '見逃し', 'pb str', 'p', 'ストライク'], ['S', '空振り', 'pb str', 'p', 'ストライク'], ['DROP', '振り逃げ', 'c-oth', 'drop']],
-  [['BF', 'バントファウル', 'pb fl', 'p'], ['F', 'ファウル', 'pb fl', 'p'], ['B', 'ボール', 'pb ball', 'p'], ['HBP', '死球', 'pb hbp', 'p']],
+  [['B', 'ボール', 'pb ball', 'p'], ['C', '見逃し', 'pb str', 'p', 'ストライク'], ['F', 'ファウル', 'pb fl', 'p'], ['DROP', '振り逃げ', 'c-oth', 'drop']],
+  [['HBP', '死球', 'pb hbp', 'p'], ['S', '空振り', 'pb str', 'p', 'ストライク'], ['BF', 'バントファウル', 'pb fl', 'p'], ['UNDO', '↶ 1つ戻す', 'c-und', 'undo']],
+];
+const REC_HEAD = ['安打', 'アウト', '走塁', 'その他'];
+const REC_ROWS = [
+  [['H1', '単打', 'c-hit', 'res0'], ['GO', 'ゴロ', 'c-out', 'res0'], ['PK', '牽制・ボーク', 'c-run', 'rbtn'], ['SAC', '犠打・犠飛', 'c-sac', 'res0']],
+  [['H2', '二塁打', 'c-hit', 'res0'], ['LO', 'ライナー', 'c-out', 'res0'], ['SB', '盗塁', 'c-run', 'rbtn'], ['FC', '野選', 'c-oth', 'res0']],
+  [['H3', '三塁打', 'c-hit', 'res0'], ['FO', 'フライ', 'c-out', 'res0'], ['PB', '捕逸', 'c-run', 'rbtn'], ['E', '失策', 'c-oth', 'res0', 'エラー']],
+  [['HR', '本塁打', 'c-hit', 'res0'], ['DP', '併殺', 'c-out', 'res0'], ['WP', '暴投', 'c-run', 'rbtn'], ['OBS', '妨害', 'c-oth', 'res0']],
 ];
 const RUN_BTNS = ['SB', 'WP', 'PB', 'PK'];
 function recBtn([k, lab, cls, act, sub]) {
@@ -2343,9 +2361,9 @@ function recBtn([k, lab, cls, act, sub]) {
 }
 function resultGrid() {
   const dis = S.over || fieldPosProblem();
-  return `<div class="rgrid2 ${dis ? 'dis' : ''}">${REC_ROWS.map(r => r.map(recBtn).join('')).join('')}
+  return `<div class="rgrid2 ${dis ? 'dis' : ''}">${PITCH_ROWS.map(r => r.map(recBtn).join('')).join('')}
     ${REC_HEAD.map(t => `<div class="rh2">${t}</div>`).join('')}
-    ${PITCH_ROWS.map(r => r.map(recBtn).join('')).join('')}</div>`;
+    ${REC_ROWS.map(r => r.map(recBtn).join('')).join('')}</div>`;
 }
 function renderRec() {
   const g = store.game;
@@ -2406,7 +2424,7 @@ function tipsCard() {
   return `<div class="tips"><b>記録のコツ</b><ul>
     <li>プレーが終わってから(ボールが止まってから)入れます。</li>
     <li>迷ったら「分からない → あとで入力」で先へ進み、試合後に経過から直せます。</li>
-    <li>間違えたら、ボタンの右上の「1つ戻す」。</li>
+    <li>間違えたら、投球のボタンの右下の「1つ戻す」。</li>
     <li>投手・打者の名前(⇄)を押しても交代できます。代走は図の右の「代走」か、図の走者をタップします。</li>
     <li>投球数が上限まで10球以下になると投手の欄が黄、上限を超えると赤になります(上限に達しても、その打者の打撃が終わるまでは投げられます)。</li>
     <li>盗塁・暴投・捕逸・牽制は「走塁」の列のボタン(暴投・捕逸はボタンだけで、その球も1つ入ります。牽制は何も起きなかったときも記録できます)。そのほかの走者の動きは図の走者をタップします。</li>
@@ -2501,7 +2519,7 @@ function modalPlay() {
       ${batterDestRow(m)}
       <div class="seq">${esc(seq)}</div>
       <p class="err">${esc(m.err || '')}</p>
-      <div class="mb"><button data-a="back">${m.drop || m.editIdx != null ? '戻る' : 'やめる'}</button><button data-a="fclr">クリア</button><button data-a="fnext" class="primary">${m.result === 'E' || dropE ? '次へ(失策した野手)' : needRunnerStep(m) ? '次へ(走者)' : '確定'}</button></div>
+      <div class="mb"><button data-a="back">${m.drop || m.editIdx != null ? '戻る' : 'やめる'}</button>${hit && !m.drop ? '' : '<button data-a="fclr">方向をクリア</button>'}<button data-a="fnext" class="primary">${m.result === 'E' || dropE ? '次へ(失策した野手)' : needRunnerStep(m) ? '次へ(走者)' : '確定'}</button></div>
       <button data-a="later" class="latbtn">分からない → あとで入力(試合後に直す)</button>`;
   }
   if (m.step === 'drop') {
@@ -2594,7 +2612,7 @@ function startEdit(idx) {
 }
 function editOldText(idx) { const full = replay(store.game, store.events); const l = full.log.find(x => x.idx === idx); return l ? l.text : ''; }
 function startResult(m, k) {
-  m.result = k; m.fielders = []; m.rf = []; m.bdest = undefined; m.loc = ''; m.err = ''; m.hk = null; m.fk = null; m.hrk = null; m.bt = null; m.bxf = []; m.bxLater = false; m.bxr = ''; m.bxefs = []; m.bxks = {}; m.bxob = null;
+  m.result = k; m.fielders = []; m.rf = []; m.bdest = undefined; m.loc = ''; m.err = ''; m.hk = null; m.fk = null; m.hrk = null; m.bt = null; m.bxf = []; m.bxInit = false; m.bxLater = false; m.bxr = ''; m.bxefs = []; m.bxks = {}; m.bxob = null;
   if (k === 'CI' || k === 'INT') {
     // 打撃妨害:打者は一塁へ(押し出し)。守備妨害:打者アウト、走者は元の塁へ。どちらも捕手が記録上の野手
     m.fielders = ['2'];
@@ -2682,7 +2700,8 @@ function bxKind(m, f) { const a = m.bxf || []; return (m.bxks || {})[f] || (a.la
 function bxeOf(m) { return { path: (m.bxf || []).slice(), errs: (m.bxefs || []).map(f => ({ f, kind: bxKind(m, f) })) }; }
 function bxPad(m, dest) {
   if (!bxNeeded(m, dest)) return '';
-  if (!(m.bxf && m.bxf.length) && !m.bxLater && m.fielders[0] && !m.drop) m.bxf = [m.fielders[0]];
+  // 初期値(打球を処理した野手)を入れるのは、欄を開いたときの1回だけ。「送球をクリア」で初期値も消せる(No.92)
+  if (!m.bxInit && !(m.bxf && m.bxf.length) && !m.bxLater && m.fielders[0] && !m.drop) { m.bxf = [m.fielders[0]]; m.bxInit = true; }
   const a = m.bxf || [], mode = m.bxr || '';
   // 野選(Fc)は、ほかの走者をアウトにしようとした送球の間に進んだときだけ(走者がいないときは出さない。No.59)
   const runners = S.bases.some(Boolean);
@@ -2691,7 +2710,7 @@ function bxPad(m, dest) {
   let h = `<div class="kindbox"><div class="gt">打者走者が安打より先へ進んだ理由<span class="must">必須</span></div><div class="kgrid">${modes.map(([k, lab, sub]) => `<button data-a="bxr" data-k="${k}" class="${mode === k ? 'on' : ''}">${lab}<small>${sub}</small></button>`).join('')}</div></div>`;
   if (!mode) return h;
   const pad = `<div class="mpad">${['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(k => `<button data-a="bxp" data-k="${k}">${k}<small>${POS[k]}</small></button>`).join('')}</div>`;
-  const tail = lab => `<div class="rfseq">${m.bxLater ? 'あとで入力' : lab} <span><button data-a="bxclr" class="mini">クリア</button> <button data-a="bxlat" class="mini">分からない → あとで入力</button></span></div>`;
+  const tail = lab => `<div class="rfseq">${m.bxLater ? 'あとで入力' : lab} <span><button data-a="bxclr" class="mini">送球をクリア</button> <button data-a="bxlat" class="mini">分からない → あとで入力</button></span></div>`;
   if (mode === 'fc') return h + `<div class="rfbox"><div class="gt">送球にかかわった野手を順に押す<span class="must">必須</span><br><small>例:センター前安打で本塁へ送球(8-6-2)の間に二塁へ → 8-6-2。捕手から二塁へ送球があってセーフ → 8-6-2-4</small></div>${pad}${tail(a.length ? esc('Fc' + a.join('-')) : '(まだ押していません)')}</div>`;
   if (mode === 'thr') return h + `<div class="rfbox"><div class="gt">ボールの渡った野手を順に押す<span class="must">必須</span><br><small>例:中越え二塁打で中継(8-6)の間に三塁へ → 8-6。スコアブックは (8-6)(野選の Fc は付けない)</small></div>${pad}${tail(a.length ? esc('(' + a.join('-') + ')') : '(まだ押していません)')}</div>`;
   const efs = m.bxefs || [], cand = [...new Set(a)];
@@ -2779,6 +2798,16 @@ function playEvent(m, moves) {
   if ((m.result === 'E' || m.result === 'FC') && bm && bm.to === 'out') ev.bx = 'out'; // 失策・野選で出塁した打者走者が先の塁を狙ってアウト(No.67)
   if (ev.bx === 'out') ev.bxo = bxOutBase(m);
   if (m.rf && m.rf.length && needRF(m, moves)) ev.rf = m.rf.slice();
+  // 走者ごとのアウトの野手と、アウトになった塁(No.93)
+  if (m.rfs && (needRF(m, moves) || m.drop)) {
+    const rfs = {};
+    moves.forEach(x => {
+      if (x.from === 'B' || x.to !== 'out') return;
+      const a = m.rfs[x.from]; if (a && a.length) rfs[x.from] = a.slice();
+      const ob = m.obs && m.obs[x.from]; if (ob && ob > x.from + 1) x.ob = ob;
+    });
+    if (Object.keys(rfs).length) ev.rfs = rfs;
+  }
   if (bm && bxNeeded(m, bm.to)) { if (m.bxLater) ev.later = true; else if (m.bxr === 'e' && (m.bxefs || []).length) ev.bxe = bxeOf(m); else if (m.bxf && m.bxf.length) { ev.bxf = m.bxf.slice(); if (m.bxr === 'thr') ev.bxk = 'thr'; } }
   // 打球のあとの走者の失策(No.55)と、失策でも還れた走者(No.52)
   const rr = runnerErrOf(m, moves); if (rr) ev.rerr = rr;
@@ -2790,9 +2819,26 @@ function needRF(m, moves) {
   const outs = moves.filter(x => x.to === 'out').length;
   return outs > (BASE_OUTS[m.result] || 0) - (m.drop ? 0 : 0);
 }
-function miniPad(arr, label) {
-  return `<div class="rfbox"><div class="gt">${label}</div><div class="mpad">${['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(k => `<button data-a="rfp" data-k="${k}">${k}<small>${POS[k]}</small></button>`).join('')}</div>
-    <div class="rfseq">${arr.length ? esc(arr.join('-')) : '(未入力でも記録できます)'} <button data-a="rfclr" class="mini">クリア</button></div></div>`;
+function miniPad(arr, label, f) {
+  const df = f ? ` data-f="${f}"` : '';
+  return `<div class="rfbox"><div class="gt">${label}</div><div class="mpad">${['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(k => `<button data-a="rfp" data-k="${k}"${df}>${k}<small>${POS[k]}</small></button>`).join('')}</div>
+    <div class="rfseq">${arr.length ? esc(arr.join('-')) : '(未入力でも記録できます)'} <button data-a="rfclr" class="mini"${df}>${f ? '野手をクリア' : 'クリア'}</button></div></div>`;
+}
+// 最後に押した野手から、走者がアウトになった塁を選ぶ(2 → 本塁、5 → 3塁、4・6 → 2塁)。走者のいた塁より先の塁だけ(No.93)
+function autoOutBase(from, list) {
+  const last = list && list.length ? list[list.length - 1] : null;
+  const b = { '2': 4, '5': 3, '4': 2, '6': 2 }[last];
+  return b && b > from ? b : from + 1;
+}
+// 打球のあとに走者がアウトになったとき:アウトになった塁と、その走者をアウトにした野手(走者ごと。No.93)
+function runnerOutBox(m, from, cur) {
+  if (cur !== 'out' || !(needRF(m, playMoves(m)) || m.drop)) return '';
+  m.rfs = m.rfs || {}; m.obs = m.obs || {}; m.obMan = m.obMan || {};
+  if (!m.rfs[from]) { m.rfs[from] = m.fielders && m.fielders[0] && !m.drop ? [m.fielders[0]] : []; m.obs[from] = autoOutBase(from, m.rfs[from]); }
+  const ob = m.obs[from] || from + 1, opts = [];
+  for (let x = from + 1; x <= 4; x++) opts.push(x);
+  return `<div class="rcard"><div class="rr"><div class="rlab">${from}塁走者がアウトになった塁</div><div class="ro">${opts.map(x => `<button data-a="rob" data-f="${from}" data-k="${x}" class="${ob === x ? 'on' : ''}">${x === 4 ? '本塁' : x + '塁'}</button>`).join('')}</div></div>`
+    + miniPad(m.rfs[from], `${from}塁走者をアウトにした野手(順に押す 例:中堅手→捕手 = 8-2)`, from) + '</div>';
 }
 // 走者の画面が必要か:塁上に走者がいる、または打者の行き先を選ぶ必要がある(失策・野選)
 function needRunnerStep(m) {
@@ -2899,10 +2945,11 @@ function runnerRows(withBatter) {
     for (let t = r.from; t <= 4; t++) opts.push([t, t === r.from ? 'そのまま' : t === 4 ? '生還' : t + '塁へ']);
     opts.push(['out', 'アウト']);
     return `<div class="rr"><div class="rlab">${esc(r.label)}</div><div class="ro">${opts.map(([t, lab]) =>
-      `<button data-a="mv" data-f="${r.from}" data-t="${t}" class="${String(cur) === String(t) ? 'on ' : ''}${t === 'out' ? 'o' : t === 4 ? 'h' : ''}">${lab}</button>`).join('')}</div></div>` + (withBatter ? runnerErrBox(m, r.from, cur) : '');
+      `<button data-a="mv" data-f="${r.from}" data-t="${t}" class="${String(cur) === String(t) ? 'on ' : ''}${t === 'out' ? 'o' : t === 4 ? 'h' : ''}">${lab}</button>`).join('')}</div></div>` + (withBatter ? runnerErrBox(m, r.from, cur) + runnerOutBox(m, r.from, cur) : '');
   }).join('');
   let pad = '';
-  if (withBatter && needRF(m, playMoves(m))) pad = miniPad(m.rf || [], '走者をアウトにした野手(順に押す 例:右翼手→遊撃手 = 9-6)');
+  // 打者走者のアウトの野手(走者のアウトは、走者ごとの欄。No.93)
+  if (withBatter && m.moves.B === 'out' && bf(m) === null && needRF(m, playMoves(m))) pad = miniPad(m.rf || [], '打者走者をアウトにした野手(順に押す 例:中堅手→二塁手 = 8-4)');
   if (!withBatter && outs > 0) pad = miniPad(m.rf || [], 'アウトにした野手(順に押す)');
   return head + html + sumLine(outs, runs) + pad;
 }
@@ -4299,10 +4346,14 @@ document.addEventListener('click', e => {
       return startResult(m, k);
     case 'loc': m.loc = k; return render();
     case 'hrk': m.hrk = k; return render();
-    case 'rfp': // 初期値(例 牽制アウトの 1-3)のまま番号を押したら、最初から入れ直す(No.38)
+    case 'rfp': { // 初期値(例 牽制アウトの 1-3)のまま番号を押したら、最初から入れ直す(No.38)
+      const rf = t.dataset.f;
+      if (rf) { const fb = +rf; (m.rfs[fb] = m.rfs[fb] || []).push(k); if (!m.obMan[fb]) m.obs[fb] = autoOutBase(fb, m.rfs[fb]); return render(); } // 走者ごとの欄(No.93)
       if (m.rfAuto) { m.rf = [k]; m.rfAuto = false; } else (m.rf = m.rf || []).push(k);
       return render();
-    case 'rfclr': m.rf = []; m.rfAuto = false; return render();
+    }
+    case 'rfclr': { const rf = t.dataset.f; if (rf) { const fb = +rf; m.rfs[fb] = []; if (!m.obMan[fb]) m.obs[fb] = fb + 1; return render(); } m.rf = []; m.rfAuto = false; return render(); }
+    case 'rob': { const fb = +t.dataset.f; m.obs[fb] = +k; m.obMan[fb] = true; return render(); } // 走者がアウトになった塁(No.93)
     case 'fld':
       if (fielderDisabled(m, k)) return;
       if (RESULTS[m.result].hit && !m.drop) { if (m.fielders[0] !== k) m.hk = null; m.loc = ''; m.fielders = [k]; } // 安打は方向を1つだけ(守備位置を押すと「正面」)
@@ -4329,7 +4380,7 @@ document.addEventListener('click', e => {
     case 'bt': m.bt = k; return render();
     case 'bdest': m.bdest = k === 'out' ? 'out' : parseInt(k, 10); if (k !== 'out') m.rf = []; if (!bxNeeded(m, m.bdest)) { m.bxf = []; m.bxLater = false; m.bxr = ''; m.bxefs = []; } return render();
     case 'bxp': m.bxf = (m.bxf || []).concat(k); m.bxLater = false; m.err = ''; return render();
-    case 'bxclr': m.bxf = []; m.bxefs = []; m.bxLater = false; return render();
+    case 'bxclr': m.bxf = []; m.bxefs = []; m.bxLater = false; m.bxInit = true; return render();
     case 'bxr': m.bxr = k; m.bxLater = false; m.err = ''; if (k !== 'e') m.bxefs = []; return render();
     case 'bxef': { const a = m.bxf || []; let e = (m.bxefs || []).slice(); e = e.includes(k) ? e.filter(x => x !== k) : e.concat(k); e.sort((x, y) => a.indexOf(x) - a.indexOf(y)); m.bxefs = e; m.err = ''; return render(); }
     case 'bxek': { const [f, kk] = k.split(':'); (m.bxks = m.bxks || {})[f] = kk; return render(); }
@@ -4369,8 +4420,18 @@ document.addEventListener('click', e => {
       m.moves[t.dataset.f] = to; m.err = '';
       if (t.dataset.f === 'B' && m.kind === 'play' && !bxNeeded(m, to)) { m.bxf = []; m.bxLater = false; m.bxr = ''; m.bxefs = []; }
       if (m.kind === 'run' && to === 'out' && !(m.rf && m.rf.length)) { m.rf = runOutDefault(m.reason, parseInt(t.dataset.f, 10)); m.rfAuto = m.rf.length > 0; }
-      // 振り逃げアウトの送球(2-3)の間に走者がアウト:初期値は送球の続き(例 三塁走者が本塁でアウト → 2-3-2。No.70)
-      if (m.kind === 'play' && m.drop && !m.drop.safe && to === 'out' && t.dataset.f !== 'B' && !(m.rf && m.rf.length)) { const fb = parseInt(t.dataset.f, 10); m.rf = (m.fielders || ['2', '3']).concat({ 1: '6', 2: '5', 3: '2' }[fb] || '2'); m.rfAuto = true; }
+      // 打球のあとの走者のアウト(No.93):走者ごとに、アウトにした野手の欄とアウトになった塁を持つ
+      if (m.kind === 'play' && t.dataset.f !== 'B') {
+        const fb = parseInt(t.dataset.f, 10);
+        m.rfs = m.rfs || {}; m.obs = m.obs || {}; m.obMan = m.obMan || {};
+        if (to === 'out' && !m.rfs[fb]) {
+          // 振り逃げアウトの送球(2-3)の間に走者がアウト:初期値は送球の続き(例 三塁走者が本塁でアウト → 2-3-2。No.70)
+          if (m.drop && !m.drop.safe) m.rfs[fb] = (m.fielders || ['2', '3']).concat({ 1: '6', 2: '5', 3: '2' }[fb] || '2');
+          else m.rfs[fb] = m.fielders && m.fielders[0] ? [m.fielders[0]] : []; // 初期値は打球を捕った野手
+          m.obs[fb] = autoOutBase(fb, m.rfs[fb]); m.obMan[fb] = false;
+        }
+        if (to !== 'out') { delete m.rfs[fb]; delete m.obs[fb]; delete m.obMan[fb]; }
+      }
       if (m.kind === 'play' && m.result === 'GO' && bf(m) === null) {
         // ゴロ:走者をアウトにしたら、打者は一塁セーフに切り替える(打者の行き先を手で選んだあとは切り替えない)
         if (t.dataset.f === 'B') m.bTouched = true;
