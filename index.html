@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="スコアブック">
-<title>少年野球スコアブック(試作版 v0.15.0)</title>
-<meta name="app-version" content="0.15.0">
+<title>少年野球スコアブック(試作版 v0.15.1)</title>
+<meta name="app-version" content="0.15.1">
 <!-- 書体 LINE Seed JP(No.77)。漢字は分けて置き、画面で使う部分だけ読み込む。読み込めないときは端末の書体 -->
 <link rel="preload" href="fonts/lsjp-400-base.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lsjp-700-base.woff2" as="font" type="font/woff2" crossorigin>
@@ -497,7 +497,7 @@ button.chip .mks{display:block;line-height:1;margin-top:2px}
 <script>
 // ===== アプリの版(セマンティック バージョニング:0.y.z は試作の段階。機能を足した・変えたら y、直しだけなら z を上げる) =====
 // 画面(一覧の下)・書き出したファイル(appVersion)・ブラウザのコンソールに同じ値を出す。変更内容は CHANGELOG.md
-const APP_VERSION = '0.15.0';
+const APP_VERSION = '0.15.1';
 // ===== 記録エンジン:出来事の記録(events)から試合の状況と成績を計算する =====
 const POS = { '1': '投', '2': '捕', '3': '一', '4': '二', '5': '三', '6': '遊', '7': '左', '8': '中', '9': '右' };
 const POS_FULL = { '1': '投手', '2': '捕手', '3': '一塁', '4': '二塁', '5': '三塁', '6': '遊撃', '7': '左翼', '8': '中堅', '9': '右翼' };
@@ -2253,8 +2253,30 @@ function infieldSvg(labels, tap, cls, vb) {
   });
   return h + '</svg>';
 }
+// 内野の図の大きさを画面の高さに合わせる(No.95 のあと):ボタンの下に残った高さの分だけ内野の図を大きくし、足りなければ小さくする。
+// 端末ごとに画面の高さ・文字の出方が違うので、表示のたびに測って決める(幅は内野の欄の 30%〜62%)
+const DIA_VB = [30, 72, 180, 122];
+function fitRec() {
+  const w = document.querySelector('.rec .field2 .diaw'), grid = document.querySelector('.rec .rgrid2'), page = document.querySelector('.rec');
+  if (!w || !grid || !page) return;
+  const field = w.parentElement, cs = getComputedStyle(field);
+  const inner = field.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  if (inner <= 0) return;
+  for (let i = 0; i < 2; i++) {
+    const rest = parseFloat(getComputedStyle(document.body).paddingBottom) + parseFloat(getComputedStyle(page).paddingBottom) + parseFloat(getComputedStyle(grid).marginBottom);
+    const spare = Math.floor(innerHeight - (grid.getBoundingClientRect().bottom + scrollY + rest)) - 2;
+    if (Math.abs(spare) < 2 && i) break;
+    const subH = field.querySelector('.subg').scrollHeight;
+    const curH = Math.max(w.getBoundingClientRect().height, subH);
+    const diaH = Math.max(0, curH + spare);
+    const pct = Math.max(30, Math.min(62, diaH * DIA_VB[2] / DIA_VB[3] / inner * 100));
+    w.style.width = pct.toFixed(1) + '%';
+  }
+}
+addEventListener('resize', () => { if (ui.tab === 'rec') fitRec(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (ui.tab === 'rec') fitRec(); });
 // 内野の図は、ダイヤモンドのまわりだけを切り取る(No.95:ボタンが大きくなった分、図を小さくしたので、走者の札が小さくなりすぎないように)
-function diamond() { return infieldSvg(S.bases.map(r => r ? r.label : null), !S.over, 'dia', [30, 72, 180, 122]); }
+function diamond() { return infieldSvg(S.bases.map(r => r ? r.label : null), !S.over, 'dia', DIA_VB); }
 // 文字列の幅(文字の大きさ1あたり):半角は約0.6、全角は1
 function textW(t) { let w = 0; for (const c of String(t)) w += /[\x20-\x7e]/.test(c) ? 0.6 : 1; return w; }
 function dots(n, max, cls) { let h = ''; for (let i = 0; i < max; i++) h += `<i class="${i < n ? cls : ''}"></i>`; return h; }
@@ -4198,6 +4220,7 @@ function render() {
     tabs.classList.remove('hidden');
     app.innerHTML = ui.tab === 'rec' ? renderRec() : ui.tab === 'log' ? renderLog() : ui.tab === 'stats' ? renderStats() : ui.tab === 'career' ? renderCareer() : renderList();
     { const ps = document.getElementById('pseqIn'); if (ps) ps.scrollLeft = ps.scrollWidth; } // 投球の経過は新しい球が右端に見えるように
+    if (ui.tab === 'rec') fitRec();
     tabs.querySelectorAll('button').forEach(b => {
       b.classList.toggle('on', b.dataset.k === ui.tab);
       b.classList.toggle('hidden', (['rec', 'log', 'stats'].includes(b.dataset.k) && !store.game) || (b.dataset.k === 'career' && !isAdmin()));
